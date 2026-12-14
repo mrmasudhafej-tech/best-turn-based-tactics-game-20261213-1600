@@ -1,0 +1,77 @@
+/* Cinderline Tactics layout: board left, command panel right, turn order on top. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #171310; color: #f2e7d5; font-family: Georgia, 'Times New Roman', serif; overflow: hidden; }
+#app { width: 1280px; height: 720px; margin: 0 auto; display: flex; flex-direction: column;
+  background: radial-gradient(1200px 600px at 30% 0%, #332619 0%, #1d1712 55%, #14100d 100%); }
+#topbar { display: flex; align-items: center; gap: 22px; padding: 8px 18px 4px; }
+#brand { font-size: 27px; letter-spacing: 3px; font-weight: bold; color: #ffb45e; white-space: nowrap; }
+#brand span { color: #f2e7d5; }
+#brand-mark { color: #ff7a3c; }
+#mission { font-size: 16px; font-style: italic; color: #d8c39a; flex: 1; }
+#roundbox { font-size: 17px; font-weight: bold; color: #ffd98a; border: 1px solid #8a6a3b;
+  border-radius: 8px; padding: 4px 14px; background: #2a2016; white-space: nowrap; }
+#turnbar { display: flex; align-items: center; gap: 10px; padding: 4px 18px 8px; }
+#turn-label { font-size: 12px; letter-spacing: 2px; color: #b99b6b; }
+#turn-order { display: flex; gap: 6px; flex: 1; }
+.turn-chip { display: flex; align-items: center; gap: 6px; padding: 3px 10px 3px 4px; border-radius: 16px;
+  background: #2a2016; border: 1px solid #5d4830; font-size: 13.5px; color: #e8dcc2; white-space: nowrap; }
+.turn-chip .dot { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 12px; font-weight: bold; color: #14100d; }
+.turn-chip.player .dot { background: #57c7e8; }
+.turn-chip.enemy .dot { background: #ff6b5e; }
+.turn-chip.now { border-color: #ffd98a; background: #4a3418; color: #fff3da; box-shadow: 0 0 10px #ff9a3c66; }
+.turn-chip.done { opacity: .38; }
+.turn-chip.dead { opacity: .25; text-decoration: line-through; }
+#layout { display: flex; gap: 14px; padding: 0 18px; flex: 1; min-height: 0; }
+#board-wrap { position: relative; }
+#board { display: block; width: 780px; height: 585px; border: 2px solid #8a6a3b; border-radius: 10px; background: #24301e;
+  box-shadow: 0 10px 34px #000a; cursor: pointer; outline: none; }
+#banner { position: absolute; left: 50%; top: 44%; transform: translate(-50%, -50%); z-index: 3;
+  font-size: 44px; letter-spacing: 4px; font-weight: bold; color: #fff3da; text-shadow: 0 3px 18px #000;
+  background: #1d1712cc; border: 1px solid #ffb45e; border-radius: 14px; padding: 14px 38px; text-align: center; }
+#banner small { display: block; font-size: 17px; letter-spacing: 1px; color: #ffd98a; margin-top: 4px; }
+#overlay { position: absolute; inset: 0; z-index: 4; display: grid; place-items: center;
+  background: #14100db8; border-radius: 10px; }
+#overlay[hidden] { display: none; }
+.overlay-card { max-width: 640px; text-align: center; padding: 30px 44px; background: #241b12;
+  border: 1px solid #ffb45e; border-radius: 16px; box-shadow: 0 14px 44px #000c; }
+.overlay-card h1 { font-size: 42px; letter-spacing: 3px; color: #ffb45e; margin-bottom: 10px; }
+.overlay-card p { font-size: 17px; line-height: 1.5; color: #ecdfc6; margin-bottom: 12px; }
+.overlay-card .big-btn { margin-top: 8px; }
+#panel { width: 400px; display: flex; flex-direction: column; gap: 9px; min-height: 0; }
+#objective { background: #2a2016; border: 1px solid #8a6a3b; border-left: 5px solid #ffb45e;
+  border-radius: 10px; padding: 9px 13px; font-size: 15.5px; line-height: 1.4; }
+#objective b { color: #ffd98a; letter-spacing: 1px; }
+#unit-card { background: #241b12; border: 1px solid #5d4830; border-radius: 10px; padding: 10px 13px; min-height: 118px; }
+#unit-card h2 { font-size: 21px; color: #fff3da; }
+#unit-card h2 .cls { color: #ffb45e; font-size: 15px; letter-spacing: 1px; }
+#unit-card .flavour { font-style: italic; color: #c9b088; font-size: 13.5px; margin: 2px 0 7px; }
+.stat-row { display: flex; gap: 7px; flex-wrap: wrap; }
+.stat { background: #171310; border: 1px solid #5d4830; border-radius: 7px; padding: 3px 9px; font-size: 14px; }
+.stat b { color: #ffd98a; }
+.hpbar { height: 11px; background: #3a2c1c; border-radius: 6px; margin-top: 8px; overflow: hidden; border: 1px solid #5d4830; }
+.hpbar i { display: block; height: 100%; background: linear-gradient(90deg, #7ed957, #b7e26b); }
+.hpbar.low i { background: linear-gradient(90deg, #ff6b5e, #ffb45e); }
+#preview { background: #1c2a30; border: 1px solid #3f7d99; border-radius: 10px; padding: 9px 13px;
+  font-size: 15px; line-height: 1.45; min-height: 74px; }
+#preview b { color: #9fe3ff; }
+#preview .dmg { color: #ffd98a; font-size: 19px; font-weight: bold; }
+#preview .miss-why { color: #ffb9a8; }
+#actions { display: flex; gap: 8px; flex-wrap: wrap; }
+button { font-family: inherit; font-size: 15.5px; font-weight: bold; cursor: pointer; border-radius: 9px;
+  border: 1px solid #8a6a3b; background: linear-gradient(#4a3418, #382713); color: #ffe9c4; padding: 9px 14px; }
+button:hover:not(:disabled) { background: linear-gradient(#5d421e, #46301a); }
+button:disabled { opacity: .38; cursor: default; }
+button.armed { border-color: #9fe3ff; box-shadow: 0 0 10px #57c7e888; color: #dff6ff; }
+button.big-btn { font-size: 19px; padding: 12px 30px; }
+#log { flex: 1; min-height: 0; overflow: hidden; background: #171310; border: 1px solid #43331f;
+  border-radius: 10px; padding: 8px 13px; font-size: 14px; line-height: 1.5; color: #d8c39a; }
+#log .hit { color: #ffd98a; } #log .hurt { color: #ff9a8a; } #log .good { color: #a8e68a; }
+#help { font-size: 13px; line-height: 1.55; color: #a98f66; }
+#help b { color: #d8c39a; }
+#footbar { display: flex; justify-content: space-between; gap: 20px; padding: 7px 18px 10px;
+  font-size: 13.5px; color: #b99b6b; }
+#terrain-legend span { margin-right: 14px; }
+.sw { display: inline-block; width: 13px; height: 13px; border-radius: 3px; margin-right: 5px;
+  vertical-align: -2px; border: 1px solid #0008; }
+</style>
